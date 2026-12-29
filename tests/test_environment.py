@@ -102,3 +102,12 @@ def test_space_error_becomes_readable_output(client, space):
     space.run = broken
     r = env.execute("echo hi")
     assert r["returncode"] != 0 and "Cua Space error" in r["output"] and "cua spaces ls" in r["output"]
+
+
+def test_wrap_command_forwards_cwd_fallback(client):
+    env = make(client)
+    try:
+        wrapped = env._wrap_command("echo hi", env.cwd, cwd_fallback=True)
+        assert "echo hi" in wrapped
+    finally:
+        env.cleanup()

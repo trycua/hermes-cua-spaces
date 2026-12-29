@@ -270,9 +270,9 @@ class CuaSpaceEnvironment(BaseEnvironment):
                 kwargs["rewrite_compound_background"] = False
         return super().execute(command, cwd, bounded_capture=bounded_capture, **kwargs)
 
-    def _wrap_command(self, command: str, cwd: str) -> str:
+    def _wrap_command(self, command: str, cwd: str, **kwargs: Any) -> str:
         if self._win is None:
-            return super()._wrap_command(command, cwd)
+            return super()._wrap_command(command, cwd, **kwargs)
         kind = "ps" if getattr(self._thread_state, "foreground", False) else "sh"
         return _WindowsScript(kind, command, cwd)
 
